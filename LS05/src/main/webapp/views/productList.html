@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Sản Phẩm</title>
+</head>
+<body>
+<h2>Danh Sách Sản Phẩm</h2>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên Sản Phẩm</th>
+        <th>Hành Động</th>
+    </tr>
+    <tr th:each="p : ${products}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.name}"></td>
+        <td>
+            <a th:href="@{/addToCart/{id}(id=${p.id})}">Add to Cart</a>
+        </td>
+    </tr>
+</table>
+<br>
+<a href="/cart">Go To Cart</a>
+</body>
+</html>
